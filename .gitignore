@@ -1,0 +1,16 @@
+# macOS junk files
+.DS_Store
+._*
+
+# VS Code local config
+.vscode/
+
+# Local project archives & docs (not needed on repo)
+Project.zip
+Project 2.docx.pdf
+
+# Old unused local book placeholders
+asset/book1.png
+asset/book2.png
+asset/book3.png
+asset/book4.png
