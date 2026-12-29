@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        h1{
+            display: flex;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            color: aliceblue;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        label{
+            text-align: center;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: antiquewhite;
+        }
+        input[type=text]{
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 2px solid rgb(3, 63, 3);
+            border-radius: 8px;
+            font-size: larger;
+        }
+        input[type=date]{
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 2px solid rgb(3, 63, 3);
+            border-radius: 8px;
+            font-size: larger;
+        }
+        input[type=submit]{
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            background-color: rgb(156, 244, 198);
+            border: 2px solid rgb(3, 63, 3);
+            border-radius: 8px;
+            font-size: xx-large;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <a class="logo" href="index.html">📖Novel's</a>
+            <nav class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="detail/detail.html">Book Detail</a>
+                <a href="cart.html">Cart</a>
+                <a href="contact.html">Membership</a>
+            </nav>
+        </div>
+    </header>
+<div class="box3">
+    <h1 class="center">Membership Application Form</h1><br/><br/>
+    <label for="fname"> first name :</label><br/>
+    <input type="text" name="fname" id="fname" autofocus required="required" />
+    <br/>
+    <label for="lname"> last name :</label><br/>
+    <input type="text" name="lname" id="lname" required="required">
+    <br/>
+    <label for="number">Phone number :</label><br/>
+    <input type="text" name="number" id="number" maxlength="12" required="required">
+    <br/>
+    <label for="date">Date of Birth :</label><br/>
+    <input type="date" width="20" required="required"> 
+    <br/>
+    <label for="address"> Address :</label><br/>
+    <input type="text" name="address" id="address" required="required">
+    <br/>
+    <label for="Email"> Email :</label><br/>
+    <input type="text" name="Email" id="Email" required="required" placeholder="example@gmail.com">
+    <br/>
+    <input type="submit" value="Submit Form">
+   
+</div>
+</html>

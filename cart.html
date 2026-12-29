@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <a class="logo" href="index.html">📖Novel's</a>
+            <nav class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="detail/detail.html">Book Detail</a>
+                <a href="cart.html">Cart</a>
+                <a href="contact.html">Membership</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cart-page">
+
+        <div class="page-heading">
+            <h1>Shopping Cart</h1>
+            <p>Review your books before checking out.</p>
+        </div>
+
+        <div class="cart-layout">
+
+
+    <section class="cart-items">
+        <div class="cart-header">
+            <h2>Your Items (3)</h2>
+        </div>
+
+    <article class="cart-item">
+        <img src="asset/lotr.jpg"alt=""class="book-image">
+        <div class="book-info">
+            <h3>The Lord of The Rings</h3>
+                <p class="author">J.R.R. Tolkien</p>
+                <p class="item-price">Rp60.000</p>
+        </div>
+
+        <div class="item-actions">
+            <label for="qty1">Quantity</label>
+                <input type="number" id="qty1" min="1" max="99" value="1">
+                    <button type="button" class="remove-btn">
+                        Remove
+                    </button>
+        </div>
+    </article>
+
+    <article class="cart-item">
+        <img src="asset/1948.jpg"alt="" class="book-image">
+            <div class="book-info">
+                <h3>1984</h3>
+                <p class="author">George Orwell</p>
+                <p class="item-price">Rp60.000</p>
+            </div>
+
+            <div class="item-actions">
+                <label for="qty2">Quantity</label>
+                    <input type="number" id="qty2" min="1" max="99" value="2">
+                        <button type="button" class="remove-btn">
+                            Remove
+                        </button>
+            </div>
+    </article>
+            
+    <article class="cart-item">
+        <img src="asset/dune.jpg" alt="Dune book cover" class="book-image">
+            <div class="book-info">
+                <h3>Dune</h3>
+                <p class="author">Frank Herbert</p>
+                <p class="item-price">Rp60.000</p>
+            </div>
+
+            <div class="item-actions">
+                <label for="qty3">Quantity</label>
+                    <input type="number" id="qty3" min="1" max="99" value="1">
+                        <button type="button" class="remove-btn">
+                            Remove
+                        </button>
+                    </div>
+                </article>
+
+                <a href="books.html" class="back-link">
+                    ← Back to Books
+                </a>
+    </section>
+
+    <aside class="order-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>Rp00.000</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Shipping</span>
+            <span>Rp00.000</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Discount</span>
+            <span>Rp.00.000</span>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span>Rp00.000</span>
+        </div>
+
+        <form action="" method="">
+            <button type="submit" class="checkout-btn">
+                Proceed to Checkout →
+            </button>
+        </form>
+    </aside>
+
+    
+    </main>
+</body>
+</html>

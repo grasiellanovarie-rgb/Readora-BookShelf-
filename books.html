@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        h2 {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <a class="logo" href="index.html">📖Novel's</a>
+            <nav class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="detail/detail.html">Book Detail</a>
+                <a href="cart.html">Cart</a>
+                <a href="contact.html">Membership</a>
+            </nav>
+        </div>
+    </header>
+    <br/>
+    <div class="split-container row">
+    <!-- Filter Panel: 12 cols on phone, 4 on tablet, 3 on desktop -->
+    <div class="col-12 col-s-4 col-l-3">
+        <div class="filter">
+            <h2>Genre</h2>
+            <label class="container" for="romance">Romance
+                <input id="romance" class="genre" type="checkbox">
+                <span class="checkmark"></span>
+            </label>
+            <label class="container" for="comedy">Comedy
+                <input id="comedy" class="genre" type="checkbox">
+                <span class="checkmark"></span>
+            </label>
+            <label class="container" for="scifi">Sci-Fi
+                <input id="scifi" class="genre" type="checkbox">
+                <span class="checkmark"></span>
+            </label>
+            <label class="container" for="adventure">Adventure
+                <input id="adventure" class="genre" type="checkbox">
+                <span class="checkmark"></span>
+            </label>
+            <label class="container" for="mystery">Mystery
+                <input id="mystery" class="genre" type="checkbox">
+                <span class="checkmark"></span>
+            </label>
+            <label class="container" for="thriller">Thriller
+                <input id="thriller" class="genre" type="checkbox" checked>
+                <span class="checkmark"></span>
+            </label>
+
+            <br/>
+            <h2>Price Range:</h2>
+            <input type="range" style="width: 100%;">
+            <br/><br/>
+
+            <h2>Sort by</h2>
+            <label class="container">Relevance
+                <input name="sort" type="radio" checked>
+                <span class="radio"></span>
+            </label>
+            <label class="container">High to Low
+                <input name="sort" type="radio">
+                <span class="radio"></span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Book Cards Grid: 12 cols on phone, 8 on tablet, 9 on desktop -->
+    <div class="col-12 col-s-8 col-l-9">
+        <div class="books-grid">
+            <a href="detail/detail.html" class="box">
+                <div class="box2"><img src="Asset/mockingbird.jpg" alt="To Kill a Mockingbird"></div>
+                <span class="book-label">To kill a Mockingbird</span>
+                <span class="book-author">Harper Lee</span>
+                <span class="book-price">Rp60,000</span>
+            </a>
+
+            <div class="box">
+                <div class="box2"><img src="Asset/volcano.jpg" alt="Under the Volcano"></div>
+                <span class="book-label">Under the Volcano</span>
+                <span class="book-author">Malcolm Lowry</span>
+                <span class="book-price">Rp60,000</span>
+            </div>
+
+            <div class="box">
+                <div class="box2"><img src="Asset/lotr.jpg" alt="The Lord of The Ring"></div>
+                <span class="book-label">The Lord of The Ring</span>
+                <span class="book-author">J.R.R Tolkien</span>
+                <span class="book-price">Rp60,000</span>
+            </div>
+
+            <div class="box">
+                <div class="box2"><img src="Asset/Catcher in the rye.jpg" alt="The Catcher in the Rye"></div>
+                <span class="book-label">The Catcher in the Rye</span>
+                <span class="book-author">J.D Salinger</span>
+                <span class="book-price">Rp60,000</span>
+            </div>
+
+            <div class="box">
+                <div class="box2"><img src="Asset/1948.jpg" alt="The Catcher in the Rye"></div>
+                <span class="book-label">1984</span>
+                <span class="book-author">George Orwell</span>
+                <span class="book-price">Rp60,000</span>
+            </div>
+
+            <div class="box">
+                <div class="box2"><img src="Asset/Alchemist.jpg" alt="The Catcher in the Rye"></div>
+                <span class="book-label">The Catcher in the Rye</span>
+                <span class="book-author">Paulo Coelho</span>
+                <span class="book-price">Rp60,000</span>
+            </div>
+            <!-- Copy the same <div class="box">...</div> pattern for the remaining books -->
+        </div>
+    </div>
+</div>    </div>
+            
+</body>
+
+</html>
