@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-box {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 25px;
+            border: 2px solid #087b62;
+            border-radius: 8px;
+            background-color: #f9f9f6;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            margin-top: 0;
+            color: #087b62;
+        }
+
+        .login-box label {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .login-box input[type="email"],
+        .login-box input[type="password"],
+        .login-box input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 5px;
+            border: 1px solid #999;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .hint {
+            display: none;
+            font-size: 12px;
+            color: #087b62;
+        }
+
+        .error {
+            display: none;
+            font-size: 12px;
+            color: red;
+        }
+
+        .login-box button[type="submit"] {
+            width: 100%;
+            padding: 11px;
+            margin-top: 15px;
+            background-color: #087b62;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .login-box button[type="submit"]:hover {
+            background-color: #065f4c;
+        }
+
+        .login-links {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .login-links a {
+            color: #087b62;
+            font-weight: bold;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+
+        #statusMsg {
+            margin-top: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/login.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <a class="logo" href="index.html">📖Novel's</a>
+            <nav class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="detail/detail.html">Book Detail</a>
+                <a href="cart.html">Cart</a>
+                <a href="contact.html">Membership</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="login-box">
+        <h1>Login</h1>
+        <form id="loginForm">
+            <label for="email">Email :</label><br>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com">
+            <div id="emailHint" class="hint">Enter your registered email address</div>
+            <div id="emailError" class="error"></div>
+            <br>
+
+            <label for="password">Password :</label><br>
+            <input type="password" id="password" name="password" placeholder="Enter your password">
+            <div id="passwordHint" class="hint">Minimum 6 characters</div>
+            <div id="passwordError" class="error"></div>
+            <br>
+
+            <input type="checkbox" id="showPassword"> Show password
+            <br>
+
+            <button type="submit">Login</button>
+            <div id="statusMsg"></div>
+        </form>
+
+        <div class="login-links">
+            <a href="forgot-password.html">Forgot Password?</a><br><br>
+            Don't have an account? <a href="contact.html">Register</a>
+        </div>
+    </div>
+</body>
+</html>
