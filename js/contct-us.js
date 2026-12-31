@@ -5,7 +5,7 @@ let isModalLoaded = false;
 openModalBtn.addEventListener('click', async () => {
   // Fetch the HTML file only the first time the button is clicked
   if (!isModalLoaded) {
-    const response = await fetch('contct-us.js');
+    const response = await fetch('contct-us.html');
     modalContainer.innerHTML = await response.text();
     initModalEvents();
     isModalLoaded = true;
