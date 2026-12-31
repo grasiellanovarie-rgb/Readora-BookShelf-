@@ -3,88 +3,228 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Register - Novel's</title>
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        h1{
-            display: flex;
-            text-align: center;
-            align-items: center;
-            justify-content: center;
-            color: aliceblue;
-            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-        }
-        label{
-            text-align: center;
-            font-family: Verdana, Geneva, Tahoma, sans-serif;
-            color: antiquewhite;
-        }
-        input[type=text]{
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            box-sizing: border-box;
-            border: 2px solid rgb(3, 63, 3);
-            border-radius: 8px;
-            font-size: larger;
-        }
-        input[type=date]{
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            box-sizing: border-box;
-            border: 2px solid rgb(3, 63, 3);
-            border-radius: 8px;
-            font-size: larger;
-        }
-        input[type=submit]{
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            box-sizing: border-box;
-            background-color: rgb(156, 244, 198);
-            border: 2px solid rgb(3, 63, 3);
-            border-radius: 8px;
-            font-size: xx-large;
-        }
-    </style>
-     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/script.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
+
 <body>
-    <header class="navbar">
-        <div class="navbar-container">
-            <a class="logo" href="index.html">📖Novel's</a>
-            <nav class="navbar-links">
-                <a href="index.html">Home</a>
-                <a href="books.html">Books</a>
-                <a href="detail/detail.html">Book Detail</a>
-                <a href="cart.html">Cart</a>
-                <a href="contact.html">Membership</a>
-            </nav>
+    <header class="site-nav">
+        <div class="nav-inner">
+            <div class="nav-left">
+                <a>Readora</a>
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="books.html" class="nav-link">Books</a>
+                    <a  class="nav-link" id="openModalBtn" >Contact Us</a>   
+                    <div id="modalContainer"></div>
+                    <script src="js/contct-us.js"></script>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <a href="cart.html" class="nav-btn nav-btn-ghost">
+                    <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping cart">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span>Cart</span>
+                </a>
+                <a href="contact.html" class="nav-btn nav-btn-solid">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="8" cy="6.5" r="3" />
+                    <path d="M3 16.5C3.4 13.8 5.4 12.3 8 12.3C10.6 12.3 12.6 13.8 13 16.5" stroke-linecap="round" />
+                    <path d="M15.5 6.5V11.5M13 9H18" stroke-linecap="round" />
+                    </svg>
+                    <span>Sign Up</span>
+                </a>
+            </div>
         </div>
     </header>
-<div class="box3">
-    <h1 class="center">Membership Application Form</h1><br/><br/>
-    <label for="fname"> first name :</label><br/>
-    <input type="text" name="fname" id="fname" autofocus required="required" />
-    <br/>
-    <label for="lname"> last name :</label><br/>
-    <input type="text" name="lname" id="lname" required="required">
-    <br/>
-    <label for="number">Phone number :</label><br/>
-    <input type="text" name="number" id="number" maxlength="12" required="required">
-    <br/>
-    <label for="date">Date of Birth :</label><br/>
-    <input type="date" width="20" required="required"> 
-    <br/>
-    <label for="address"> Address :</label><br/>
-    <input type="text" name="address" id="address" required="required">
-    <br/>
-    <label for="Email"> Email :</label><br/>
-    <input type="text" name="Email" id="Email" required="required" placeholder="example@gmail.com">
-    <br/>
-    <input type="submit" value="Submit Form">
-   
-</div>
+
+
+<!-- REGISTER FORM -->
+<main class="register-page">
+
+    <div class="register-card">
+
+        <h2>Create Account</h2>
+
+        <p class="register-subtitle">
+            Join Novel's and discover your next favorite book!
+        </p>
+
+        <form id="registerForm">
+
+            <div class="register-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="register-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="register-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone"
+                       placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="register-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" required>
+            </div>
+
+            <div class="register-group">
+                <label for="address">Address</label>
+                <textarea id="address" rows="3"
+                          placeholder="Enter your address" required></textarea>
+            </div>
+
+            <div class="register-group">
+                <label for="membership">Membership Type</label>
+                <select id="membership" required>
+                    <option value="">Choose Membership</option>
+                    <option value="basic">Basic</option>
+                    <option value="premium">Premium</option>
+                    <option value="vip">VIP</option>
+                </select>
+                <small id="membershipInfo"></small>
+            </div>
+
+            <div class="register-group">
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       placeholder="Create password" required>
+            </div>
+
+            <div class="register-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="Confirm password" required>
+            </div>
+
+            <div class="register-group">
+                <label>
+                    <input type="checkbox" id="terms" required>
+                    I agree to the Terms and Conditions
+                </label>
+            </div>
+
+            <button type="submit" class="register-button" id="registerButton">
+                Register Now
+            </button>
+
+            <p id="registerMessage"></p>
+
+        </form>
+
+        <p class="register-login">
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </p>
+
+    </div>
+
+</main>
+
+
+<!-- JQUERY EVENT LISTENERS -->
+<script>
+$(document).ready(function () {
+
+    // 1. CLICK EVENT
+    $("#registerButton").click(function () {
+        console.log("Register button clicked!");
+    });
+
+    // 2. CHANGE EVENT
+    $("#membership").change(function () {
+
+        let membership = $(this).val();
+
+        if (membership === "basic") {
+            $("#membershipInfo").text("Basic membership selected.");
+        }
+        else if (membership === "premium") {
+            $("#membershipInfo").text("Premium membership selected.");
+        }
+        else if (membership === "vip") {
+            $("#membershipInfo").text("VIP membership selected.");
+        }
+        else {
+            $("#membershipInfo").text("");
+        }
+
+    });
+
+    // 3. MOUSE MOVE EVENT
+    $("#registerButton").mousemove(function () {
+        $(this).css("background-color", "#56916d");
+    });
+
+    $("#registerButton").mouseleave(function () {
+        $(this).css("background-color", "#094b15");
+    });
+
+    // 4. KEYPRESS EVENT
+    $("#fullname").keypress(function (event) {
+
+        let char = String.fromCharCode(event.which);
+
+        if (!/^[a-zA-Z\s]$/.test(char)) {
+            event.preventDefault();
+        }
+
+    });
+
+    // 5. FOCUS EVENT
+    $(".register-group input, .register-group select, .register-group textarea")
+        .focus(function () {
+            $(this).css("border-color", "#56916d");
+        });
+
+    // REGISTER VALIDATION
+    $("#registerForm").submit(function (event) {
+
+        event.preventDefault();
+
+        let password = $("#password").val();
+        let confirmPassword = $("#confirmPassword").val();
+
+        if (password !== confirmPassword) {
+            $("#registerMessage")
+                .text("Password does not match!")
+                .css("color", "red");
+
+            return;
+        }
+
+        if (!$("#terms").is(":checked")) {
+            $("#registerMessage")
+                .text("Please agree to the Terms and Conditions.")
+                .css("color", "red");
+
+            return;
+        }
+
+        $("#registerMessage")
+            .text("Registration successful! (Demo only)")
+            .css("color", "green");
+
+    });
+
+});
+</script>
+
+</body>
 </html>
+```
