@@ -366,6 +366,38 @@ a {
     height: auto;
 }
 
+/* Hide the toggle button on desktop */
+.filter-toggle {
+    display: none;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: left;
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Mobile behavior (adjust max-width to match your col-s breakpoint) */
+@media (max-width: 768px) {
+    .filter-toggle {
+        display: flex; /* Show the button on mobile */
+    }
+
+    .filter {
+        display: none; /* Hide filters by default on mobile */
+        padding-top: 15px;
+    }
+
+    .filter.open {
+        display: block; /* Show filters when toggled */
+    }
+}
+
 /* Books Grid (Replaces rigid <table> layout) */
 .books-grid {
     display: grid;
@@ -703,4 +735,245 @@ a {
 
 .checkout-btn:hover {
     background-color: #104b3b;
+}
+
+
+/* =========================================
+   6. Contact Us form (contct-us.html)
+   ========================================= */
+
+/* Modal Backdrop Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+/* Contact Container inside Modal */
+.contact-container {
+  position: relative;
+  background-color: #ffffff;
+  max-width: 900px;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Close Button (X) */
+.close-modal-btn {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.2s;
+}
+
+.close-modal-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Left Side: Form */
+.contact-form-section {
+  flex: 1 1 550px;
+  padding: 40px;
+}
+
+.contact-form-section h2 {
+  margin-bottom: 10px;
+  font-size: 24px;
+  color: #111;
+}
+
+.contact-form-section p {
+  margin-bottom: 25px;
+  color: #666;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #444;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #1b6129;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.error-text {
+  color: #d93025;
+  font-size: 12px;
+  margin-top: 4px;
+  display: none;
+}
+
+button[type="submit"] {
+  background-color: #127e3d;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #115b24;
+}
+
+button[type="submit"]:disabled {
+  background-color: #80b3e6;
+  cursor: not-allowed;
+}
+
+.status-message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: none;
+}
+
+.status-message.success {
+  background-color: #e6f4ea;
+  color: #137333;
+  border: 1px solid #ceead6;
+  display: block;
+}
+
+/* Right Side: Company Info */
+.contact-info-section {
+  flex: 1 1 300px;
+  background-color: #83684f;
+  color: #ffffff;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-info-section h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.contact-info-section p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.email-box {
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.email-box span {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  opacity: 0.85;
+}
+
+.email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.email-box a {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.email-box a:hover {
+  text-decoration: underline;
+}
+
+.copy-btn {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 890px) {
+  .close-modal-btn {
+    background: rgba(0, 0, 0, 0.08);
+    color: #333;
+  }
+  .close-modal-btn:hover {
+    background: rgba(0, 0, 0, 0.15);
+  }
 }
