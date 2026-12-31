@@ -21,7 +21,9 @@
                 <nav class="nav-links" aria-label="Main navigation">
                     <a href="index.html" class="nav-link">Home</a>
                     <a href="books.html" class="nav-link">Books</a>
-                    <a href="Contact us.html" class="nav-link">Contact Us</a>
+                    <a  class="nav-link" id="openModalBtn" >Contact Us</a>   
+                    <div id="modalContainer"></div>
+                    <script src="js/contct-us.js"></script>
                 </nav>
             </div>
             <div class="nav-right">
@@ -48,7 +50,10 @@
     <div class="split-container row">
     <!-- Filter Panel: 12 cols on phone, 4 on tablet, 3 on desktop -->
     <div class="col-12 col-s-4 col-l-3">
-        <div class="filter">
+        <button class="filter-toggle" onclick="toggleFilters()">
+        Filter & Sort <span id="filter-arrow">▼</span>
+        </button>
+        <div class="filter" id="filter-panel">
             <h2>Genre</h2>
             <label class="container" for="romance">Romance
                 <input id="romance" class="genre" type="checkbox">
@@ -74,12 +79,12 @@
                 <input id="thriller" class="genre" type="checkbox" checked>
                 <span class="checkmark"></span>
             </label>
-
+    
             <br/>
             <h2>Price Range:</h2>
             <input type="range" style="width: 100%;">
             <br/><br/>
-
+    
             <h2>Sort by</h2>
             <label class="container">Relevance
                 <input name="sort" type="radio" checked>
@@ -91,84 +96,98 @@
             </label>
         </div>
     </div>
+    <script>
+    function toggleFilters() {
+        const panel = document.getElementById("filter-panel");
+        const arrow = document.getElementById("filter-arrow");
+    
+        panel.classList.toggle("open");
+        arrow.textContent = panel.classList.contains("open") ? "▲" : "▼";
+    }
+    </script>
+    </div>
 
     <!-- Book Cards Grid: 12 cols on phone, 8 on tablet, 9 on desktop -->
     <div class="col-12 col-s-8 col-l-9">
         <div class="books-grid">
-            <a href="detail/detail.html" class="box">
+            <a href="detail.html?book=mockingbird" class="box">
                 <div class="box2"><img src="Asset/mockingbird.jpg" alt="To Kill a Mockingbird"></div>
                 <span class="book-label">To kill a Mockingbird</span>
                 <span class="book-author">Harper Lee</span>
                 <span class="book-price">Rp60,000</span>
             </a>
 
-            <div class="box">
+            <a href="detail.html?book=volcano" class="box">
                 <div class="box2"><img src="Asset/volcano.jpg" alt="Under the Volcano"></div>
                 <span class="book-label">Under the Volcano</span>
                 <span class="book-author">Malcolm Lowry</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
+            </a>
 
-            <div class="box">
+            <a href="detail.html?book=lotr" class="box">
                 <div class="box2"><img src="Asset/lotr.jpg" alt="The Lord of The Ring"></div>
                 <span class="book-label">The Lord of The Ring</span>
                 <span class="book-author">J.R.R Tolkien</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
+            </a>
 
-            <div class="box">
+            <a href="detail.html?book=rye" class="box">
                 <div class="box2"><img src="Asset/Catcher in the rye.jpg" alt="The Catcher in the Rye"></div>
                 <span class="book-label">The Catcher in the Rye</span>
                 <span class="book-author">J.D Salinger</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
+            </a>
 
-            <div class="box">
+            <a href="detail.html?book=1984" class="box">
                 <div class="box2"><img src="Asset/1948.jpg" alt="1984"></div>
                 <span class="book-label">1984</span>
                 <span class="book-author">George Orwell</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
+            </a>
 
-            <div class="box">
+            <a href="detail.html?book=alchemist" class="box">
                 <div class="box2"><img src="Asset/Alchemist.jpg" alt="The Alchemist"></div>
                 <span class="book-label">The Alchemist</span>
                 <span class="book-author">Paulo Coelho</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
+            </a>
             
-            <div class="box">
+            <a href="detail.html?book=dune" class="box">
                 <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1555447414i/44767458.jpg" alt="Dune"></div>
                 <span class="book-label">Dune</span>
                 <span class="book-author">Frank Herbert</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
+            </a>
             
-            <div class="box">
+            <a href="detail.html?book=sherlock" class="box">
                 <div class="box2"><img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781398851436/the-adventures-of-sherlock-holmes-9781398851436_hr.jpg" alt="The Adventure of Sherlock Holmes"></div>
                 <span class="book-label">The Adventure of Sherlock Holmes</span>
                 <span class="book-author">Sir Arthur Conan Doyle</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
+            </a>
 
-            <div class="box">
+            <a href="detail.html?book=metamorphosis" class="box">
                 <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1699178982i/157112404.jpg" alt="The Metamorphosis"></div>
                 <span class="book-label">The Metamorphosis</span>
                 <span class="book-author">Franz Kafka</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
+            </a>
 
-            <div class="box">
-                <div class="box2"><img src="https://m.media-amazon.com/images/I/71h2fktdoAL._AC_UF1000,1000_QL80_.jpg" alt="The Martian"></div>
-                <span class="book-label">The Martian</span>
-                <span class="book-author">Andy Weir</span>
+            <a href="detail.html?book=gatsby" class="box">
+                <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1650033243i/41733839.jpg" alt="The Great Gatsby"></div>
+                <span class="book-label">The Great Gatsby</span>
+                <span class="book-author">F. Scoot Fitzgerald</span>
                 <span class="book-price">Rp60,000</span>
-            </div>
-            
+            </a>
+
+            <a href="detail.html?book=hujan" class="box">
+                <div class="box2"><img src="https://cdn.thestorygraph.com/9z9lcsbs2oiydlx56ardbb3d2i58" alt="Hujan"></div>
+                <span class="book-label">Hujan</span>
+                <span class="book-author">Tere Liye</span>
+                <span class="book-price">Rp60,000</span>
+            </a>
         </div>
     </div>    
-</div>
-            
+</div> 
 </body>
-
 </html>
