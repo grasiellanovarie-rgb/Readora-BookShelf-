@@ -6,11 +6,11 @@ const booksData = {
     cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1555447414i/44767458.jpg",
     synopsis: "Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the 'spice' melange, a drug capable of extending life and enhancing consciousness."
   },
-  "hobbit": {
-    title: "The Hobbit",
+  "lotr": {
+    title: "The Lord of the Ring",
     author: "J.R.R. Tolkien",
     price: 14.50,
-    cover: "https://openlibrary.org",
+    cover: "https://m.media-amazon.com/images/I/913sMwNHsBL._AC_UF894,1000_QL80_.jpg",
     synopsis: "Bilbo Baggins is a hobbit who enjoys a comfortable, unambitious life, rarely traveling any farther than his pantry or cellar. But his contentment is disturbed when the wizard Gandalf and a company of dwarves arrive on his doorstep."
   },
   "mockingbird": {
