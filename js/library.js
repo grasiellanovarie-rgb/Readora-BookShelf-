@@ -73,7 +73,7 @@ const booksData = {
     title: "The Great Gatsby",
     author: "F. Scott Fitzgerald",
     price: 60,
-    cover: "https://cdn.thestorygraph.com/9z9lcsbs2oiydlx56ardbb3d2i58.jpg",
+    cover: "https://cdn.thestorygraph.com/9z9lcsbs2oiydlx56ardbb3d2i58",
     synopsis: "Set In the summer of 1922, narrator Nick Carraway moves to West Egg and becomes neighbors with mysterious millionaire, Jay Gatsby, who throws lavish parties on Long Island in a desperate attempt to win back his former love, Daisy Buchanan, ending in betrayal, a hit-and-run, and murder."
   }
 };
