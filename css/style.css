@@ -977,3 +977,94 @@ button[type="submit"]:disabled {
     background: rgba(0, 0, 0, 0.15);
   }
 }
+
+/* ==========================
+   REGISTER PAGE
+========================== */
+
+.register-page {
+    min-height: 100vh;
+    padding: 50px 20px;
+    background: #f7f3ea;
+}
+
+.register-card {
+    max-width: 550px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.register-card h2 {
+    text-align: center;
+    color: #174b3c;
+    margin-bottom: 10px;
+}
+
+.register-subtitle {
+    text-align: center;
+    color: #718078;
+    margin-bottom: 25px;
+}
+
+.register-group {
+    margin-bottom: 18px;
+}
+
+.register-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #174b3c;
+    font-weight: 600;
+}
+
+.register-group input,
+.register-group select,
+.register-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.register-group input:focus,
+.register-group select:focus,
+.register-group textarea:focus {
+    outline: none;
+    border-color: #56916d;
+    box-shadow: 0 0 4px rgba(86,145,109,0.4);
+}
+
+.register-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: #094b15;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.register-button:hover {
+    background: #17634f;
+}
+
+.register-login {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.register-login a {
+    color: #17634f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-login a:hover {
+    text-decoration: underline;
+}
