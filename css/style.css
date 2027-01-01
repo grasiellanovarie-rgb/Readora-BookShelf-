@@ -184,6 +184,28 @@ a {
   background-color: var(--btn-solid-hover);
 }
 
+.nav-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 0;
+  background-color: var(--btn-ghost-bg);
+  color: #fff;
+  cursor: pointer;
+}
+
+.nav-menu-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mobile-drawer {
+  display: none;
+}
+
 /* Responsive Adjustments */
 @media (max-width: 960px) {
   .nav-search {
@@ -196,8 +218,53 @@ a {
 }
 
 @media (max-width: 768px) {
+   .nav-links,
+   .nav-cart-desktop,
+   .signup-label {
+    display: none;
+  }
+
+  .nav-signup {
+    width: 40px;
+    padding: 0;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-drawer:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 16px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: var(--nav-bg);
+  }
+
+  .drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--nav-text);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .drawer-item:hover {
+    background-color: var(--btn-ghost-bg);
+  }
+
   .nav-inner {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     padding: 10px 14px;
   }
 
@@ -206,10 +273,6 @@ a {
     overflow-x: auto;
   }
 
-  .nav-right {
-    width: 100%;
-    justify-content: space-between;
-  }
 
   .nav-search {
     flex: 1;
@@ -218,6 +281,28 @@ a {
 
   .nav-btn {
     padding: 0 12px;
+
+  }
+
+  .nav-signup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .nav-signup svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .nav-menu-toggle {
+    flex-shrink: 0;
   }
 }
 
@@ -230,6 +315,7 @@ a {
         gap: 18px;
     }
 }
+
 
 /* =========================================
    3. HOME PAGE (index.html)
@@ -977,6 +1063,37 @@ button[type="submit"]:disabled {
     background: rgba(0, 0, 0, 0.15);
   }
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: none;
+  justify-content: center;
+  align-items: flex-start; /* Prevents top clipping on mobile */
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.contact-container {
+  position: relative;
+  background-color: #ffffff;
+  max-width: 900px;
+  width: 100%;
+  margin: auto; /* Centers vertically on desktop while staying scrollable on mobile */
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-out;
+}
+
 
 /* ==========================
    REGISTER PAGE
