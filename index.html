@@ -12,16 +12,17 @@
     <header class="site-nav">
         <div class="nav-inner">
             <div class="nav-left">
-                <a>Readora</a>
+                <a href="index.html" class="nav-brand">Readora</a>
                 <nav class="nav-links" aria-label="Main navigation">
                     <a href="index.html" class="nav-link">Home</a>
                     <a href="books.html" class="nav-link">Books</a>
                     <a  class="nav-link" id="openModalBtn" >Contact Us</a>   
                     <div id="modalContainer"></div>
-                    <script src="js/contct-us.js"></script>
+                    <script src="detail/script.js"></script>
                 </nav>
-            </div>
-            <div class="nav-right">
+                </div>
+
+                <div class="nav-right">
                 <a href="cart.html" class="nav-btn nav-btn-ghost">
                     <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping cart">
                         <circle cx="9" cy="21" r="1"></circle>
@@ -30,6 +31,7 @@
                     </svg>
                     <span>Cart</span>
                 </a>
+
                 <a href="contact.html" class="nav-btn nav-btn-solid">
                     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <circle cx="8" cy="6.5" r="3" />
@@ -38,9 +40,28 @@
                     </svg>
                     <span>Sign Up</span>
                 </a>
-            </div>
-        </div>
-    </header>
+           <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileNavDrawer" class="mobile-drawer" hidden>
+    <a href="books.html" class="drawer-item">Books</a>
+    <button type="button" class="drawer-item open-modal-btn">Contact Us</button>
+    <a href="cart.html" class="drawer-item drawer-cart">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>Cart</span>
+    </a>
+  </div>
+</header>
+    
     <section class="top-section">
         <div class="top-section-content">
             <h1>Discover The Best book <br>
