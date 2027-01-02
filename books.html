@@ -5,47 +5,183 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/filter.js"></script>
     <style>
         h2 {
             font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
         }
+
+        #genre-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 16px;
+        }
+
+        #genre-filters label {
+        cursor: pointer;
+        user-select: none;
+        }
+
+        .box.is-hidden {
+        display: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #333;
+        }
+
+        .price-inputs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-inputs input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .price-inputs input:focus {
+            outline: none;
+            border-color: #333;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 24px 0;
+        }
+
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #fff;
+            color: #333;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: #f0f0f0;
+            border-color: #333;
+        }
+
+        .page-btn.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+            font-weight: bold;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
     </style>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/script.js"></script>
+
 </head>
 <body>
    <header class="site-nav">
-        <div class="nav-inner">
-            <div class="nav-left">
-                <a>Readora</a>
-                <nav class="nav-links" aria-label="Main navigation">
-                    <a href="index.html" class="nav-link">Home</a>
-                    <a href="books.html" class="nav-link">Books</a>
-                    <a  class="nav-link" id="openModalBtn" >Contact Us</a>   
-                    <div id="modalContainer"></div>
-                    <script src="js/contct-us.js"></script>
-                </nav>
-            </div>
-            <div class="nav-right">
-                <a href="cart.html" class="nav-btn nav-btn-ghost">
-                    <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping cart">
-                        <circle cx="9" cy="21" r="1"></circle>
-                        <circle cx="20" cy="21" r="1"></circle>
-                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                    </svg>
-                    <span>Cart</span>
-                </a>
-                <a href="contact.html" class="nav-btn nav-btn-solid">
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <circle cx="8" cy="6.5" r="3" />
-                    <path d="M3 16.5C3.4 13.8 5.4 12.3 8 12.3C10.6 12.3 12.6 13.8 13 16.5" stroke-linecap="round" />
-                    <path d="M15.5 6.5V11.5M13 9H18" stroke-linecap="round" />
-                    </svg>
-                    <span>Sign Up</span>
-                </a>
-            </div>
-        </div>
-    </header>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="index.html" class="nav-brand">Readora</a>
+        <nav class="nav-links" aria-label="Main navigation">
+           <a href="index.html" class="nav-link">Home</a>
+           <a href="books.html" class="nav-link">Books</a>
+           <a  class="nav-link" id="openModalBtn" >Contact Us</a>   
+           <div id="modalContainer"></div>
+           <script src="js/contct-us.js"></script>
+        </nav>
+    </div>
+
+    <div class="nav-right">
+      <a href="cart.html" class="nav-btn nav-btn-ghost nav-cart-desktop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span>Cart</span>
+      </a>
+      
+      <a class=" nav-link nav-menu-contact" id="openModalBtn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+    </a>
+
+
+
+      <a href="contact.html" class="nav-btn nav-btn-solid nav-signup" aria-label="Sign Up">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="8" cy="6.5" r="3" />
+          <path d="M3 16.5C3.4 13.8 5.4 12.3 8 12.3C10.6 12.3 12.6 13.8 13 16.5" stroke-linecap="round" />
+          <path d="M15.5 6.5V11.5M13 9H18" stroke-linecap="round" />
+        </svg>
+        <span class="signup-label">Sign Up</span>
+      </a>
+
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible mobile menu -->
+  <div id="mobileNavDrawer" class="mobile-drawer" hidden>
+    <a href="books.html" class="drawer-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 7v14" />
+        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+      </svg>
+      <span>Books</span>
+    </a>
+
+    <button type="button" class="drawer-item open-modal-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>Contact Us</span>
+    </button>
+
+    <a href="cart.html" class="drawer-item drawer-cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>Cart</span>
+    </a>
+  </div>
+  <div id="modalContainer"></div>
+  <script src="js/menu.js"></script>
+</header>
+
+
     <br/>
     <div class="split-container row">
     <!-- Filter Panel: 12 cols on phone, 4 on tablet, 3 on desktop -->
@@ -54,139 +190,373 @@
         Filter & Sort <span id="filter-arrow">▼</span>
         </button>
         <div class="filter" id="filter-panel">
+            <h2>Search</h2>
+            <div class="search-box">
+                <input type="text" id="book-search" placeholder="Search title or author..." aria-label="Search by title or author">
+            </div>
+            <br/>
+
             <h2>Genre</h2>
-            <label class="container" for="romance">Romance
-                <input id="romance" class="genre" type="checkbox">
+            <label class="container" for="classic">Classic
+                <input id="classic" class="genre-checkbox" value="classic" type="checkbox">
                 <span class="checkmark"></span>
             </label>
-            <label class="container" for="comedy">Comedy
-                <input id="comedy" class="genre" type="checkbox">
+            <label class="container" for="fantasy">Fantasy
+                <input id="fantasy" class="genre-checkbox" value="fantasy" type="checkbox">
                 <span class="checkmark"></span>
             </label>
             <label class="container" for="scifi">Sci-Fi
-                <input id="scifi" class="genre" type="checkbox">
+                <input id="scifi" class="genre-checkbox" value="sci-fi" type="checkbox">
                 <span class="checkmark"></span>
             </label>
-            <label class="container" for="adventure">Adventure
-                <input id="adventure" class="genre" type="checkbox">
+            <label class="container" for="fiction">Fiction
+                <input id="fiction" class="genre-checkbox" value="fiction" type="checkbox">
                 <span class="checkmark"></span>
             </label>
             <label class="container" for="mystery">Mystery
-                <input id="mystery" class="genre" type="checkbox">
+                <input id="mystery" class="genre-checkbox" value="mystery" type="checkbox">
                 <span class="checkmark"></span>
             </label>
             <label class="container" for="thriller">Thriller
-                <input id="thriller" class="genre" type="checkbox" checked>
+                <input id="thriller" class="genre-checkbox" value="thriller" type="checkbox">
+                <span class="checkmark"></span>
+            </label>
+            <label class="container" for="comedy">Comedy
+                <input id="comedy" class="genre-checkbox" value="comedy" type="checkbox">
+                <span class="checkmark"></span>
+            </label>
+            <label class="container" for="non-fiction">Non-Fiction
+                <input id="non-fiction" class="genre-checkbox" value="non-fiction" type="checkbox">
                 <span class="checkmark"></span>
             </label>
     
             <br/>
             <h2>Price Range:</h2>
-            <input type="range" style="width: 100%;">
-            <br/><br/>
-    
+            <div class="price-inputs">
+                <input type="number" id="min-price" placeholder="Min (Rp)" min="0" step="1000" aria-label="Minimum price">
+                <span>–</span>
+                <input type="number" id="max-price" placeholder="Max (Rp)" min="0" step="1000" aria-label="Maximum price">
+            </div>
+            <br/>
+
             <h2>Sort by</h2>
             <label class="container">Relevance
-                <input name="sort" type="radio" checked>
+                <input name="sort" type="radio" value="relevance" checked>
                 <span class="radio"></span>
             </label>
             <label class="container">High to Low
-                <input name="sort" type="radio">
+                <input name="sort" type="radio" value="high-to-low">
+                <span class="radio"></span>
+            </label>
+            <label class="container">Low to High
+                <input name="sort" type="radio" value="low-to-high">
                 <span class="radio"></span>
             </label>
         </div>
     </div>
     <script>
-    function toggleFilters() {
-        const panel = document.getElementById("filter-panel");
-        const arrow = document.getElementById("filter-arrow");
-    
-        panel.classList.toggle("open");
-        arrow.textContent = panel.classList.contains("open") ? "▲" : "▼";
-    }
     </script>
 
     <!-- Book Cards Grid: 12 cols on phone, 8 on tablet, 9 on desktop -->
     <div class="col-12 col-s-8 col-l-9">
         <div class="books-grid">
-            <a href="detail.html?book=mockingbird" class="box">
-                <div class="box2"><img src="https://cdn.britannica.com/21/182021-050-666DB6B1/book-cover-To-Kill-a-Mockingbird-many-1961.jpg" alt="To Kill a Mockingbird"></div>
-                <span class="book-label">To kill a Mockingbird</span>
-                <span class="book-author">Harper Lee</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+            <a href="detail.html?book=mockingbird" class="box" data-genre="classic fiction">
+            <div class="box2"><img src="https://cdn.britannica.com/21/182021-050-666DB6B1/book-cover-To-Kill-a-Mockingbird-many-1961.jpg" alt="To Kill a Mockingbird"></div>
+            <span class="book-label">To kill a Mockingbird</span>
+            <span class="book-author">Harper Lee</span>
+            <span class="book-price">Rp291,000</span>
+        </a>
 
-            <a href="detail.html?book=volcano" class="box">
-                <div class="box2"><img src="https://m.media-amazon.com/images/I/61ludyMJKeL.jpg" alt="Under the Volcano"></div>
-                <span class="book-label">Under the Volcano</span>
-                <span class="book-author">Malcolm Lowry</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+        <a href="detail.html?book=volcano" class="box" data-genre="classic fiction">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/61ludyMJKeL.jpg" alt="Under the Volcano"></div>
+            <span class="book-label">Under the Volcano</span>
+            <span class="book-author">Malcolm Lowry</span>
+            <span class="book-price">Rp355,000</span>
+        </a>
 
-            <a href="detail.html?book=lotr" class="box">
-                <div class="box2"><img src="https://m.media-amazon.com/images/I/913sMwNHsBL._AC_UF894,1000_QL80_.jpg" alt="The Lord of The Ring"></div>
-                <span class="book-label">The Lord of The Ring</span>
-                <span class="book-author">J.R.R Tolkien</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+        <a href="detail.html?book=lotr" class="box" data-genre="fantasy classic">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/913sMwNHsBL._AC_UF894,1000_QL80_.jpg" alt="The Lord of The Ring"></div>
+            <span class="book-label">The Lord of The Ring</span>
+            <span class="book-author">J.R.R Tolkien</span>
+            <span class="book-price">Rp286,000</span>
+        </a>
 
-            <a href="detail.html?book=rye" class="box">
-                <div class="box2"><img src="Asset/Catcher in the rye.jpg" alt="The Catcher in the Rye"></div>
-                <span class="book-label">The Catcher in the Rye</span>
-                <span class="book-author">J.D Salinger</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+        <a href="detail.html?book=rye" class="box" data-genre="classic fiction">
+            <div class="box2"><img src="Asset/Catcher in the rye.jpg" alt="The Catcher in the Rye"></div>
+            <span class="book-label">The Catcher in the Rye</span>
+            <span class="book-author">J.D Salinger</span>
+            <span class="book-price">Rp285,000</span>
+        </a>
 
-            <a href="detail.html?book=1984" class="box">
-                <div class="box2"><img src="Asset/1948.jpg" alt="1984"></div>
-                <span class="book-label">1984</span>
-                <span class="book-author">George Orwell</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+        <a href="detail.html?book=1984" class="box" data-genre="sci-fi classic">
+            <div class="box2"><img src="Asset/1948.jpg" alt="1984"></div>
+            <span class="book-label">1984</span>
+            <span class="book-author">George Orwell</span>
+            <span class="book-price">Rp171,000</span>
+        </a>
 
-            <a href="detail.html?book=alchemist" class="box">
-                <div class="box2"><img src="Asset/Alchemist.jpg" alt="The Alchemist"></div>
-                <span class="book-label">The Alchemist</span>
-                <span class="book-author">Paulo Coelho</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
-            
-            <a href="detail.html?book=dune" class="box">
-                <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1555447414i/44767458.jpg" alt="Dune"></div>
-                <span class="book-label">Dune</span>
-                <span class="book-author">Frank Herbert</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
-            
-            <a href="detail.html?book=sherlock" class="box">
-                <div class="box2"><img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781398851436/the-adventures-of-sherlock-holmes-9781398851436_hr.jpg" alt="The Adventure of Sherlock Holmes"></div>
-                <span class="book-label">The Adventure of Sherlock Holmes</span>
-                <span class="book-author">Sir Arthur Conan Doyle</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+        <a href="detail.html?book=alchemist" class="box" data-genre="fiction fantasy">
+            <div class="box2"><img src="Asset/Alchemist.jpg" alt="The Alchemist"></div>
+            <span class="book-label">The Alchemist</span>
+            <span class="book-author">Paulo Coelho</span>
+            <span class="book-price">Rp301,000</span>
+        </a>
 
-            <a href="detail.html?book=metamorphosis" class="box">
-                <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1699178982i/157112404.jpg" alt="The Metamorphosis"></div>
-                <span class="book-label">The Metamorphosis</span>
-                <span class="book-author">Franz Kafka</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+        <a href="detail.html?book=dune" class="box" data-genre="sci-fi">
+            <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1555447414i/44767458.jpg" alt="Dune"></div>
+            <span class="book-label">Dune</span>
+            <span class="book-author">Frank Herbert</span>
+            <span class="book-price">Rp298,000</span>
+        </a>
 
-            <a href="detail.html?book=gatsby" class="box">
-                <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1650033243i/41733839.jpg" alt="The Great Gatsby"></div>
-                <span class="book-label">The Great Gatsby</span>
-                <span class="book-author">F. Scoot Fitzgerald</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+        <a href="detail.html?book=sherlock" class="box" data-genre="mystery classic">
+            <div class="box2"><img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781398851436/the-adventures-of-sherlock-holmes-9781398851436_hr.jpg" alt="The Adventure of Sherlock Holmes"></div>
+            <span class="book-label">The Adventure of Sherlock Holmes</span>
+            <span class="book-author">Sir Arthur Conan Doyle</span>
+            <span class="book-price">Rp231,000</span>
+        </a>
 
-            <a href="detail.html?book=hujan" class="box">
-                <div class="box2"><img src="https://cdn.thestorygraph.com/9z9lcsbs2oiydlx56ardbb3d2i58" alt="Hujan"></div>
-                <span class="book-label">Hujan</span>
-                <span class="book-author">Tere Liye</span>
-                <span class="book-price">Rp60,000</span>
-            </a>
+        <a href="detail.html?book=metamorphosis" class="box" data-genre="classic fiction">
+            <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1699178982i/157112404.jpg" alt="The Metamorphosis"></div>
+            <span class="book-label">The Metamorphosis</span>
+            <span class="book-author">Franz Kafka</span>
+            <span class="book-price">Rp275,000</span>
+        </a>
+
+        <a href="detail.html?book=gatsby" class="box" data-genre="classic fiction">
+            <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1650033243i/41733839.jpg" alt="The Great Gatsby"></div>
+            <span class="book-label">The Great Gatsby</span>
+            <span class="book-author">F. Scoot Fitzgerald</span>
+            <span class="book-price">Rp204,000</span>
+        </a>
+
+        <a href="detail.html?book=hujan" class="box" data-genre="sci-fi fiction">
+            <div class="box2"><img src="https://cdn.thestorygraph.com/9z9lcsbs2oiydlx56ardbb3d2i58" alt="Hujan"></div>
+            <span class="book-label">Hujan</span>
+            <span class="book-author">Tere Liye</span>
+            <span class="book-price">Rp99,000</span>
+        </a>
+
+        <a href="detail.html?book=it" class="box" data-genre="thriller">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/71zxzWrAPgL._AC_UF1000,1000_QL80_.jpg" alt="IT"></div>
+            <span class="book-label">IT</span>
+            <span class="book-author">Stephen King</span>
+            <span class="book-price">Rp235,000</span>
+        </a>
+
+        <a href="detail.html?book=hp1" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/819-9vN0wHL._AC_UF894,1000_QL80_.jpg" alt="Harry Potter and the Philosopher's Stone"></div>
+            <span class="book-label">Harry Potter and the Philosopher's Stone</span>
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-price">Rp185,000</span>
+        </a>
+
+        <a href="detail.html?book=hp2" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781408855669.jpg" alt="Harry Potter and the Chamber of Secrets"></div>
+            <span class="book-label">Harry Potter and the Chamber of Secrets</span>
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-price">Rp195,000</span>
+        </a>
+
+        <a href="detail.html?book=hp3" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/81NQA1BDlnL._AC_UF894,1000_QL80_.jpg" alt="Harry Potter and the Prisoner of Azkaban"></div>
+            <span class="book-label">Harry Potter and the Prisoner of Azkaban</span>
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-price">Rp205,000</span>
+        </a>
+
+        <a href="detail.html?book=hp4" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/81zeKRGCPpL._AC_UF894,1000_QL80_.jpg" alt="Harry Potter and the Goblet of Fire"></div>
+            <span class="book-label">Harry Potter and the Goblet of Fire</span>
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-price">Rp235,000</span>
+        </a>
+
+        <a href="detail.html?book=hp5" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/81Budsu1XBL._AC_UF894,1000_QL80_.jpg" alt="Harry Potter and the Order of the Phoenix"></div>
+            <span class="book-label">Harry Potter and the Order of the Phoenix</span>
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-price">Rp255,000</span>
+        </a>
+
+        <a href="detail.html?book=hp6" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781408855706.jpg" alt="Harry Potter and the Half-Blood Prince"></div>
+            <span class="book-label">Harry Potter and the Half-Blood Prince</span>
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-price">Rp242,000</span>
+        </a>
+
+        <a href="detail.html?book=hp7" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_568,c_scale,dpr_1.5/jackets/9781408855713.jpg" alt="Harry Potter and the Deathly Hallows"></div>
+            <span class="book-label">Harry Potter and the Deathly Hallows</span>
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-price">Rp265,000</span>
+        </a>
+
+        <a href="detail.html?book=pj1" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://www.readriordan.com/content/uploads/2022/02/FINALPJ_LightningThief_rpkg_CVR.jpg" alt="The Lightning Thief"></div>
+            <span class="book-label">The Lightning Thief</span>
+            <span class="book-author">Rick Riordan</span>
+            <span class="book-price">Rp175,000</span>
+        </a>
+
+        <a href="detail.html?book=pj2" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://www.readriordan.com/content/uploads/2022/02/FINALPJ_SeaOfMonsters_rpkg_CVR.jpg" alt="The Sea of Monsters"></div>
+            <span class="book-label">The Sea of Monsters</span>
+            <span class="book-author">Rick Riordan</span>
+            <span class="book-price">Rp175,000</span>
+        </a>
+
+        <a href="detail.html?book=pj3" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://www.readriordan.com/content/uploads/2022/02/FINALPJ_TitansCurse_rpkg_CVR.jpg" alt="The Titan's Curse"></div>
+            <span class="book-label">The Titan's Curse</span>
+            <span class="book-author">Rick Riordan</span>
+            <span class="book-price">Rp175,000</span>
+        </a>
+
+        <a href="detail.html?book=pj4" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/9143j9+fwmL._UF1000,1000_QL80_.jpg" alt="The Battle of the Labyrinth"></div>
+            <span class="book-label">The Battle of the Labyrinth</span>
+            <span class="book-author">Rick Riordan</span>
+            <span class="book-price">Rp185,000</span>
+        </a>
+
+        <a href="detail.html?book=pj5" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://www.readriordan.com/content/uploads/2022/02/FINALPJ_LastOlympian_rpkg_CVR-1.jpg" alt="The Last Olympian"></div>
+            <span class="book-label">The Last Olympian</span>
+            <span class="book-author">Rick Riordan</span>
+            <span class="book-price">Rp185,000</span>
+        </a>
+
+        <a href="detail.html?book=pj6" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://covers.openlibrary.org/b/isbn/9781368098175-L.jpg" alt="The Chalice of the Gods"></div>
+            <span class="book-label">The Chalice of the Gods</span>
+            <span class="book-author">Rick Riordan</span>
+            <span class="book-price">Rp215,000</span>
+        </a>
+
+        <a href="detail.html?book=pj7" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://s2.eslite.com/unsafe/fit-in/x900/s.eslite.com/b2b/newItem/2024/06/18/2520_151641043_309_mainCoverImage1.jpg" alt="Wrath of the Triple Goddess"></div>
+            <span class="book-label">Wrath of the Triple Goddess</span>
+            <span class="book-author">Rick Riordan</span>
+            <span class="book-price">Rp225,000</span>
+        </a>
+
+        <a href="detail.html?book=catch22" class="box" data-genre="classic comedy">
+            <div class="box2"><img src="https://covers.openlibrary.org/b/isbn/9781451626650-L.jpg" alt="Catch-22"></div>
+            <span class="book-label">Catch-22</span>
+            <span class="book-author">Joseph Heller</span>
+            <span class="book-price">Rp240,000</span>
+        </a>
+        
+        <a href="detail.html?book=cheese" class="box" data-genre="non-fiction">
+            <div class="box2"><img src="Asset/Cheese.png" alt="Who Moved My Cheese?"></div>
+            <span class="book-label">Who Moved My Cheese?</span>
+            <span class="book-author">Spencer Johnson</span>
+            <span class="book-price">Rp108,000</span>
+        </a>
+
+        <a href="detail.html?book=animalfarm" class="box" data-genre="classic">
+            <div class="box2"><img src="https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg" alt="Animal Farm"></div>
+            <span class="book-label">Animal Farm</span>
+            <span class="book-author">George Orwell</span>
+            <span class="book-price">Rp154,000</span>
+        </a>
+
+        <a href="detail.html?book=lordoftheflies" class="box" data-genre="survival">
+            <div class="box2"><img src="https://m.media-amazon.com/images/I/710kMF3SzEL.jpg" alt="Lord of the Flies"></div>
+            <span class="book-label">Lord of the Flies</span>
+            <span class="book-author">William Golding</span>
+            <span class="book-price">Rp178,000</span>
+        </a>
+
+        <a href="detail.html?book=twistedlove" class="box" data-genre="romance">
+            <div class="box2"><img src="https://covers.openlibrary.org/b/isbn/9780349434278-L.jpg" alt="Twisted Love"></div>
+            <span class="book-label">Twisted Love</span>
+            <span class="book-author">Ana Huang</span>
+            <span class="book-price">Rp119,000</span>
+        </a>
+
+        <a href="detail.html?book=tokyozodiac" class="box" data-genre="mystery thriller">
+            <div class="box2"><img src="https://cdn.gramedia.com/uploads/items/9789792285918_THE_TOKYO_ZODIAK_MURDER.jpg" alt="The Tokyo Zodiac Murders"></div>
+            <span class="book-label">The Tokyo Zodiac Murders</span>
+            <span class="book-author">Soji Shimada</span>
+            <span class="book-price">Rp105,000</span>
+        </a>
+
+        <a href="detail.html?book=odyssey" class="box" data-genre="classic">
+            <div class="box2"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1711957706i/1381.jpg" alt="The Odyssey"></div>
+            <span class="book-label">The Odyssey</span>
+            <span class="book-author">Homer</span>
+            <span class="book-price">Rp171,000</span>
+        </a>
+
+        <a href="detail.html?book=grimm" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://www.hachettebookgroup.com/wp-content/uploads/2026/11/9781454962076.jpg" alt="Grimm's Fairy Tales"></div>
+            <span class="book-label">Grimm's Fairy Tales</span>
+            <span class="book-author">Brothers Grimm</span>
+            <span class="book-price">Rp218,000</span>
+        </a>
+
+        <a href="detail.html?book=davinci" class="box" data-genre="thriller mystery">
+            <div class="box2"><img src="https://danbrown.com/wp-content/uploads/2024/10/Dan-Brown_DVCYA_book-cover.jpg" alt="The Da Vinci Code"></div>
+            <span class="book-label">The Da Vinci Code</span>
+            <span class="book-author">Dan Brown</span>
+            <span class="book-price">Rp282,000</span>
+        </a>
+
+        <a href="detail.html?book=donquixote" class="box" data-genre="classic comedy">
+            <div class="box2"><img src="https://cdn2.penguin.com.au/covers/original/9780099469698.jpg" alt="Don Quixote"></div>
+            <span class="book-label">Don Quixote</span>
+            <span class="book-author">Miguel de Cervantes</span>
+            <span class="book-price">Rp135,000</span>
+        </a>
+
+        <a href="detail.html?book=alice" class="box" data-genre="fantasy">
+            <div class="box2"><img src="https://www.booksfortopics.com/wp-content/uploads/alices-adventures-in-wonderland.jpg" alt="Alice's Adventures in Wonderland"></div>
+            <span class="book-label">Alice's Adventures in Wonderland</span>
+            <span class="book-author">Lewis Carroll</span>
+            <span class="book-price">Rp281,000</span>
+        </a>
+
+        <a href="detail.html?book=obsesi" class="box" data-genre="mystery thriller">
+            <div class="box2"><img src="https://cdn.gramedia.com/uploads/product-metas/ee65es3-b5.jpeg" alt="Obsesi"></div>
+            <span class="book-label">Obsesi</span>
+            <span class="book-author">Lexie Xu</span>
+            <span class="book-price">Rp89,000</span>
+        </a>
+
+        <a href="detail.html?book=pengurusmos" class="box" data-genre="mystery thriller">
+            <div class="box2"><img src="https://cdn.gramedia.com/uploads/product-metas/8oaruss0tz.jpeg" alt="Pengurus MOS Harus Mati"></div>
+            <span class="book-label">Pengurus MOS Harus Mati</span>
+            <span class="book-author">Lexie Xu</span>
+            <span class="book-price">Rp89,000</span>
+        </a>
+
+        <a href="detail.html?book=permainanmaut" class="box" data-genre="mystery thriller">
+            <div class="box2"><img src="https://gpu.id/data-gpu/images/img-book/95167/625150012.jpg" alt="Permainan Maut"></div>
+            <span class="book-label">Permainan Maut</span>
+            <span class="book-author">Lexie Xu</span>
+            <span class="book-price">Rp92,000</span>
+        </a>
+
+        <a href="detail.html?book=teror" class="box" data-genre="thriller mystery">
+            <div class="box2"><img src="https://cdn.gramedia.com/uploads/product-metas/n4rj8x87oe.jpg" alt="Teror"></div>
+            <span class="book-label">Teror</span>
+            <span class="book-author">Lexie Xu</span>
+            <span class="book-price">Rp95,000</span>
+        </a>
+
+        <a href="detail.html?book=richdad" class="box" data-genre="non-fiction">
+            <div class="box2"><img src="https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg" alt="Rich Dad Poor Dad"></div>
+            <span class="book-label">Rich Dad Poor Dad</span>
+            <span class="book-author">Robert T. Kiyosaki</span>
+            <span class="book-price">Rp120,000</span>
+        </a>
+
         </div>
+        <div id="pagination" class="pagination" aria-label="Book pages"></div>
     </div>    
-</div> 
+    </div> 
 </body>
 </html>
